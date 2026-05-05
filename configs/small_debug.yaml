@@ -1,0 +1,29 @@
+model:
+  base_model: distilbert-base-uncased
+  predictor_dim: 192        # half of 384, kept tiny for debug
+  predictor_layers: 2
+  predictor_heads: 4
+  freeze_embeddings: false
+
+training:
+  batch_size: 8
+  max_steps: 500
+  learning_rate: 1.5e-4
+  warmup_steps: 50
+  loss_mode: cosine
+  save_every: 250
+
+masking:
+  num_spans: 2
+  span_length_mean: 4
+  span_length_std: 1
+  mask_ratio: 0.3
+
+ema:
+  decay_start: 0.996
+  decay_end: 1.0
+  decay_steps: 500
+
+data:
+  max_length: 128           # shorter sequences so debug runs fast
+  num_workers: 0            # 0 workers avoids multiprocessing issues on windows

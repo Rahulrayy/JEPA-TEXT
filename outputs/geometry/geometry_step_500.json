@@ -1,0 +1,7 @@
+{
+  "isotropy_score": 1.866830245944584e-07,
+  "avg_cosine_similarity": 0.9286246299743652,
+  "effective_rank_90pct": 424,
+  "embedding_dim": 768,
+  "num_samples": 1715
+}

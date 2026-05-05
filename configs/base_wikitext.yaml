@@ -1,0 +1,30 @@
+model:
+  base_model: distilbert-base-uncased
+  predictor_dim: 384
+  predictor_layers: 3
+  predictor_heads: 6
+  freeze_embeddings: false
+
+training:
+  batch_size: 16             # physical batch that fits in 6gb vram
+  accum_steps: 16            # 16 * 16 = 256 effective batch size
+  max_steps: 100000
+  learning_rate: 1.5e-4
+  warmup_steps: 5000
+  loss_mode: cosine
+  save_every: 5000
+
+masking:
+  num_spans: 4
+  span_length_mean: 5
+  span_length_std: 2
+  mask_ratio: 0.4
+
+ema:
+  decay_start: 0.996
+  decay_end: 1.0
+  decay_steps: 100000
+
+data:
+  max_length: 256
+  num_workers: 0
